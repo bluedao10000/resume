@@ -4,6 +4,12 @@ import { configure, runtimeSecretKeys } from './configure.mjs'
 
 const config = configure()
 const action = process.argv[2]
+if (
+  config.APP_MARKET === 'cn' &&
+  (action === 'deploy' || process.argv.includes('--remote'))
+)
+  throw new Error('CN production is served by the API. See api/README.md.')
+
 const env = {
   ...process.env,
   ...(config.CLOUDFLARE_API_TOKEN && {
